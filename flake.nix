@@ -1,7 +1,7 @@
 {
   description = "Go dev environment";
   inputs = {
-    nixpkgs.url = "git@github.com:PotatyCode/Pokedex.git";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
   };
 
