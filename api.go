@@ -13,7 +13,7 @@ func getLocationBytes(url string) ([]byte, error) {
 	}
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("error with setting http client")
+		return nil, fmt.Errorf("error with setting http client: %v", err)
 	}
 	body, err := io.ReadAll(res.Body)
 	if err != nil {

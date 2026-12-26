@@ -38,7 +38,7 @@ func findLocationURL(config *Config, locationName string) (string, error) {
 			return v.URL, nil
 		}
 	}
-	return "", fmt.Errorf("location: %s, not found")
+	return "", fmt.Errorf("location: %s, not found", locationName)
 }
 func getLocation(config *Config, locationURL string) (Location, error) {
 	locationBytes, exists := config.cache.Get(locationURL)

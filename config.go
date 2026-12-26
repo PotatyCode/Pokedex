@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/PotatyCode/pokidex/internal/pokecache"
@@ -44,5 +45,10 @@ func makeConfig() (Config, error) {
 	}
 	config.cache = pokecache.NewCache(5 * time.Minute)
 	config.currentMapUrl = "https://pokeapi.co/api/v2/location-area/"
+	var err error
+	config.mapJson, err = getMap(&config)
+	if err != nil {
+		fmt.Println("Failed to init pokidex:", err)
+	}
 	return config, nil
 }
