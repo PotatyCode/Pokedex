@@ -18,26 +18,42 @@ func commandExplore(config *Config, args ...string) error {
 	if len(args) < 1 {
 		return fmt.Errorf("please provide a location")
 	}
-	locationIndex, err := findLocation(config, args[0])
+	LocationURL, err := findLocationURL(config, args[0])
 	if err != nil {
 		return err
 	}
-	LocationBytes, err := getLocationJsonBytes(config.mapJson.Results[locationIndex].URL)
-	locationJsonStruct, err := getLocationJsonStruct(LocationBytes)
+	locationJsonStruct, err := getLocation(config, LocationURL)
+	if err != nil {
+		return err
+	}
 	for _, v := range locationJsonStruct.PokemonEncounters {
 		fmt.Println(v.Pokemon.Name)
 	}
-	if err != nil {
-		return err
-	}
-
 	return nil
 }
-func findLocation(config *Config, locationName string) (int, error) {
-	for i, v := range config.mapJson.Results {
+func findLocationURL(config *Config, locationName string) (string, error) {
+	for _, v := range config.mapJson.Results {
 		if v.Name == locationName {
-			return i, nil
+			return v.URL, nil
 		}
 	}
-	return -1, fmt.Errorf("location: %s, not found")
+	return "", fmt.Errorf("location: %s, not found")
+}
+func getLocation(config *Config, locationURL string) (Location, error) {
+	locationBytes, exists := config.cache.Get(locationURL)
+	if !exists {
+		fmt.Println("Not found in cache")
+		var err error
+		locationBytes, err = getLocationJsonBytes(locationURL)
+		if err != nil {
+			return Location{}, err
+		}
+	}
+	config.cache.Add(locationURL, locationBytes)
+	locationStruct, err := getLocationJsonStruct(locationBytes)
+	if err != nil {
+		return locationStruct, err
+	}
+	return locationStruct, nil
+
 }
