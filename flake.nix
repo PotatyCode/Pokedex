@@ -17,10 +17,13 @@
       perSystem = {pkgs, ...}: {
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
-            jj
-            git
             go
+            delve
+            bootdev-cli
           ];
+          shellHook = ''
+            export CGO_CFLAGS="-O2"
+          '';
         };
       };
     };

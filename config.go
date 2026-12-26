@@ -1,13 +1,19 @@
 package main
 
-import ()
+import (
+	"time"
+
+	"github.com/PotatyCode/pokidex/internal/pokecache"
+)
 
 type Config struct {
-	commands map[string]cliCommand
-	mapJson  MapJson
+	commands      map[string]cliCommand
+	cache         *pokecache.Cache
+	mapJson       MapJson
+	currentMapUrl string
 }
 
-func makeConfig() Config {
+func makeConfig() (Config, error) {
 	var config Config
 	config.commands = map[string]cliCommand{
 		"exit": {
@@ -30,7 +36,13 @@ func makeConfig() Config {
 			description: "displays the names of 20 location areas in the Pokemon world. Each subsequent call displays the 20 previous locations.",
 			callback:    commandMapB,
 		},
+		"explore": {
+			name:        "explore",
+			description: "lists all pokemon in a given location area",
+			callback:    commandExplore,
+		},
 	}
-	config.mapJson = getMapJson("https://pokeapi.co/api/v2/location-area/")
-	return config
+	config.cache = pokecache.NewCache(5 * time.Minute)
+	config.currentMapUrl = "https://pokeapi.co/api/v2/location-area/"
+	return config, nil
 }
