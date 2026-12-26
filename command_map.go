@@ -1,8 +1,19 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 )
+
+type MapJson struct {
+	Count    int     `json:"count"`
+	Next     *string `json:"next"`
+	Previous *string `json:"previous"`
+	Results  []struct {
+		Name string `json:"name"`
+		URL  string `json:"url"`
+	} `json:"results"`
+}
 
 func commandMap(config *Config, args ...string) error {
 	if config.currentMapUrl != "https://pokeapi.co/api/v2/location-area/" {
@@ -44,11 +55,19 @@ func getMap(config *Config) (MapJson, error) {
 	mapBytes, exists := config.cache.Get(config.currentMapUrl)
 	if !exists {
 		var err error
-		mapBytes, err = getMapJsonBytes(config.currentMapUrl)
+		mapBytes, err = getLocationBytes(config.currentMapUrl)
 		if err != nil {
 			return MapJson{}, err
 		}
 	}
 	config.cache.Add(config.currentMapUrl, mapBytes)
 	return getMapJsonStruct(mapBytes), nil
+}
+func getMapJsonStruct(mapJsonBytes []byte) MapJson {
+	mapJson := MapJson{}
+	err := json.Unmarshal(mapJsonBytes, &mapJson)
+	if err != nil {
+		fmt.Println("error unmarshalling json:", err)
+	}
+	return mapJson
 }

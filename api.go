@@ -1,13 +1,12 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 )
 
-func getLocationJsonBytes(url string) ([]byte, error) {
+func getLocationBytes(url string) ([]byte, error) {
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error with http request %v", url)
@@ -21,12 +20,4 @@ func getLocationJsonBytes(url string) ([]byte, error) {
 		return nil, err
 	}
 	return body, nil
-}
-func getLocationJsonStruct(locationJsonBytes []byte) (Location, error) {
-	locationJsonStruct := Location{}
-	err := json.Unmarshal(locationJsonBytes, &locationJsonStruct)
-	if err != nil {
-		return locationJsonStruct, err
-	}
-	return locationJsonStruct, nil
 }

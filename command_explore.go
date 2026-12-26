@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 )
 
@@ -42,9 +43,8 @@ func findLocationURL(config *Config, locationName string) (string, error) {
 func getLocation(config *Config, locationURL string) (Location, error) {
 	locationBytes, exists := config.cache.Get(locationURL)
 	if !exists {
-		fmt.Println("Not found in cache")
 		var err error
-		locationBytes, err = getLocationJsonBytes(locationURL)
+		locationBytes, err = getLocationBytes(locationURL)
 		if err != nil {
 			return Location{}, err
 		}
@@ -56,4 +56,12 @@ func getLocation(config *Config, locationURL string) (Location, error) {
 	}
 	return locationStruct, nil
 
+}
+func getLocationJsonStruct(locationJsonBytes []byte) (Location, error) {
+	locationJsonStruct := Location{}
+	err := json.Unmarshal(locationJsonBytes, &locationJsonStruct)
+	if err != nil {
+		return locationJsonStruct, err
+	}
+	return locationJsonStruct, nil
 }
