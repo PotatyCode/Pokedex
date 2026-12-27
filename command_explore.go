@@ -44,7 +44,7 @@ func getLocation(config *Config, locationURL string) (Location, error) {
 	locationBytes, exists := config.cache.Get(locationURL)
 	if !exists {
 		var err error
-		locationBytes, err = getLocationBytes(locationURL)
+		locationBytes, err = getResponse(locationURL)
 		if err != nil {
 			return Location{}, err
 		}

@@ -12,6 +12,7 @@ type Config struct {
 	cache         *pokecache.Cache
 	mapJson       MapJson
 	currentMapUrl string
+	pokidex       map[string]Pokemon
 }
 
 func makeConfig() (Config, error) {
@@ -42,7 +43,23 @@ func makeConfig() (Config, error) {
 			description: "lists all pokemon in a given location area",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch",
+			description: "catches a pokemon",
+			callback:    commandCatch,
+		},
+		"inspect": {
+			name:        "inspect",
+			description: "lists details of caught pokemon",
+			callback:    commandInspect,
+		},
+		"pokidex": {
+			name:        "pokidex",
+			description: "lists all currently caught pokemon",
+			callback:    commandPokidex,
+		},
 	}
+	config.pokidex = make(map[string]Pokemon)
 	config.cache = pokecache.NewCache(5 * time.Minute)
 	config.currentMapUrl = "https://pokeapi.co/api/v2/location-area/"
 	var err error

@@ -24,13 +24,13 @@ func NewCache(interval time.Duration) *Cache {
 
 		for range ticker.C {
 			c.mu.Lock()
-			defer c.mu.Unlock()
 			now := time.Now()
 			for key, entry := range c.contents {
 				if now.Sub(entry.createdAt) > interval {
 					delete(c.contents, key)
 				}
 			}
+			c.mu.Unlock()
 		}
 	}(interval)
 	return c

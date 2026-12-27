@@ -55,7 +55,7 @@ func getMap(config *Config) (MapJson, error) {
 	mapBytes, exists := config.cache.Get(config.currentMapUrl)
 	if !exists {
 		var err error
-		mapBytes, err = getLocationBytes(config.currentMapUrl)
+		mapBytes, err = getResponse(config.currentMapUrl)
 		if err != nil {
 			return MapJson{}, err
 		}

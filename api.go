@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func getLocationBytes(url string) ([]byte, error) {
+func getResponse(url string) ([]byte, error) {
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return nil, fmt.Errorf("error with http request %v", url)
